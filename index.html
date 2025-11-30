@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>超級瑪利歐旅記 🍄 Osaka</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Fredoka:wght@400;600&family=Noto+Sans+TC:wght@400;700&family=Press+Start+2P&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mario-red': '#E52521',
+                        'luigi-green': '#43B047',
+                        'toad-blue': '#009BDB',
+                        'peach-pink': '#FFB6C1',
+                        'coin-gold': '#FFD700',
+                        'brick-brown': '#8B4513',
+                        'sky-blue': '#6B8CFF',
+                        'ground-brown': '#642F00',
+                        'fire-orange': '#FF8C00',
+                        'samurai-black': '#1a1a1a',
+                        'samurai-gold': '#d4af37',
+                    },
+                    fontFamily: {
+                        'pixel': ['"Press Start 2P"', '"DotGothic16"', '"Noto Sans TC"', 'sans-serif'],
+                        'rounded': ['"Fredoka"', '"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'pixel': '4px 4px 0px #000000',
+                        'pixel-sm': '2px 2px 0px #000000',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #6B8CFF;
+            background-image: 
+                linear-gradient(transparent 95%, #F8D8A8 95%),
+                linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+            color: #000;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow-x: hidden;
+            font-family: "Fredoka", "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .cloud {
+            position: fixed; top: 10%; left: 0; width: 100px; height: 40px; background: #FFF; border-radius: 20px;
+            box-shadow: 4px 4px 0 #000, -4px -4px 0 #FFF inset; animation: moveCloud 20s linear infinite; z-index: -1; opacity: 0.8;
+        }
+        .cloud::after {
+            content: ''; position: absolute; top: -15px; left: 15px; width: 40px; height: 40px; background: #FFF; border-radius: 50%; box-shadow: -4px -4px 0 #FFF inset;
+        }
+        .cloud:nth-child(2) { top: 25%; animation-duration: 35s; opacity: 0.6; scale: 0.8; }
+        @keyframes moveCloud { from { transform: translateX(-120px); } to { transform: translateX(100vw); } }
+
+        .pixel-box {
+            background-color: #FFF; border: 4px solid #000; box-shadow: 4px 4px 0px #000; position: relative;
+        }
+        .pixel-art { image-rendering: pixelated; }
+
+        .pipe-header {
+            background: linear-gradient(to right, #43B047 0%, #88E18B 50%, #43B047 100%);
+            border: 4px solid #000; border-bottom: none; padding: 5px 10px; display: inline-block; position: relative; z-index: 2; box-shadow: 4px 0px 0px #000;
+        }
+        .pipe-body {
+            background: linear-gradient(to right, #43B047 0%, #88E18B 50%, #43B047 100%);
+            border: 4px solid #000; padding: 10px; position: relative; top: -4px; box-shadow: 4px 4px 0px #000;
+        }
+
+        .pixel-btn {
+            background-color: #E52521; color: #FFF; border: 4px solid #000; box-shadow: 4px 4px 0px #000;
+            font-family: "Press Start 2P", "DotGothic16", sans-serif;
+            font-size: 12px; padding: 8px 10px; transition: all 0.05s; text-align: center; cursor: pointer; display: inline-block;
+        }
+        .pixel-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+        .pixel-btn.green { background-color: #43B047; }
+        .pixel-btn.blue { background-color: #009BDB; }
+        .pixel-btn.gold { background-color: #FFD700; color: #000; }
+        .pixel-btn.orange { background-color: #FF8C00; }
+        .pixel-btn.small { font-size: 10px; padding: 4px 6px; box-shadow: 2px 2px 0px #000; border: 2px solid #000; }
+
+        .sengoku-box {
+            background-color: #1a1a1a; color: #d4af37; border: 4px solid #d4af37; padding: 12px; margin-top: 10px; box-shadow: 4px 4px 0px #000; font-family: "Noto Sans TC", sans-serif;
+        }
+        .sengoku-title {
+            font-family: "DotGothic16", sans-serif; border-bottom: 2px solid #d4af37; padding-bottom: 4px; margin-bottom: 8px; font-size: 14px; display: flex; align-items: center;
+        }
+
+        .transit-info {
+            font-size: 10px; color: #555; font-weight: 700; margin-bottom: 8px; padding-left: 4px; display: flex; align-items: center; font-family: "DotGothic16", sans-serif;
+        }
+        .transit-icon { width: 16px; text-align: center; margin-right: 4px; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        
+        @keyframes coinBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .coin-icon { display: inline-block; animation: coinBounce 0.8s ease-in-out infinite; color: #FFD700; text-shadow: 2px 2px 0 #000; }
+        
+        h1, h2, h3, h4, .font-pixel { font-family: "Press Start 2P", "DotGothic16", sans-serif !important; }
+    </style>
+</head>
+<body class="font-rounded min-h-screen flex flex-col">
+
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-mario-red border-b-4 border-black z-50 shadow-pixel">
+        <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between relative">
+            <div class="absolute top-2 left-4 w-10 h-10 bg-coin-gold border-4 border-black flex items-center justify-center text-2xl animate-bounce font-pixel text-black">?</div>
+            <h1 class="text-lg font-pixel text-white ml-14 pt-1 tracking-widest" id="header-title">WORLD 1-1</h1>
+            <div class="text-xs font-pixel text-white bg-black px-2 py-1 border-2 border-white">OSAKA</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-md mx-auto w-full pt-24 pb-28 px-4 overflow-y-auto no-scrollbar" id="app">
+        
+        <!-- ================= PLAN (行程表) ================= -->
+        <div id="tab-plan" class="tab-content active">
+            <!-- Flight Info -->
+            <div class="bg-brick-brown p-4 mb-8 border-4 border-black shadow-pixel relative text-white">
+                <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(0,0,0,0.3) 2px, transparent 2px), linear-gradient(90deg, rgba(0,0,0,0.3) 2px, transparent 2px); background-size: 20px 20px;"></div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-center mb-4 border-b-4 border-black pb-2">
+                        <span class="font-pixel text-xs"><i class="fa-solid fa-plane-up mr-2"></i>START</span>
+                        <span class="font-pixel text-xs">12/16 (TUE)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-center">
+                        <div>
+                            <div class="text-2xl font-pixel text-coin-gold drop-shadow-md">TPE</div>
+                            <div class="text-sm font-bold">14:40</div>
+                        </div>
+                        <div class="flex-1 px-4 flex flex-col items-center">
+                            <i class="fa-solid fa-arrow-right text-white text-xl"></i>
+                            <div class="text-xs mt-1 bg-black px-2 py-0.5 rounded font-pixel">IT212</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-pixel text-coin-gold drop-shadow-md">KIX</div>
+                            <div class="text-sm font-bold">17:55</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative pl-6 ml-4 space-y-8 border-l-8 border-luigi-green">
+                
+                <!-- D1 -->
+                <div class="relative">
+                    <div class="absolute -left-[34px] top-0"><i class="fa-solid fa-star text-coin-gold text-2xl drop-shadow-md"></i></div>
+                    <div class="font-pixel text-xs mb-2 bg-mario-red text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">STAGE 1: 抵達</div>
+                    
+                    <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>南海電鐵空港急行 (約45分)</div>
+                    
+                    <div class="pixel-box p-3 mb-2 bg-white">
+                        <span class="font-pixel text-xs bg-toad-blue text-white px-1 border-2 border-black mr-1">19:00</span>
+                        <p class="font-bold inline">前往心齋橋</p>
+                    </div>
+
+                    <div class="transit-info"><i class="fa-solid fa-person-walking transit-icon"></i>步行 (約10分)</div>
+
+                    <div class="pixel-box p-3 mb-2 bg-white">
+                        <span class="font-pixel text-xs bg-peach-pink text-black px-1 border-2 border-black mr-1">20:30</span>
+                        <p class="font-bold inline">🏠 Shinsaibashi Arty Inn</p>
+                    </div>
+
+                    <div class="transit-info"><i class="fa-solid fa-person-walking transit-icon"></i>步行至道頓堀 (約5分)</div>
+
+                    <div class="pixel-box p-3 bg-white flex justify-between items-start">
+                        <div>
+                            <span class="font-pixel text-xs bg-coin-gold text-black px-1 border-2 border-black mr-1">21:00</span>
+                            <p class="font-bold inline">道頓堀晚餐</p>
+                        </div>
+                        <button onclick="goToGuide('guide-dotonbori')" class="pixel-btn gold small">? 介紹</button>
+                    </div>
+                </div>
+
+                <!-- D2 USJ -->
+                <div class="relative">
+                    <div class="absolute -left-[34px] top-0"><i class="fa-solid fa-star text-coin-gold text-2xl drop-shadow-md"></i></div>
+                    <div class="font-pixel text-xs mb-2 bg-luigi-green text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">STAGE 2: 環球影城</div>
+                    
+                    <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>地鐵+JR夢咲線 (約40分)</div>
+
+                    <div class="pixel-box p-3 mb-3 bg-coin-gold text-black flex justify-between items-center">
+                        <div>
+                            <span class="font-pixel text-xs bg-mario-red text-white px-1 border-2 border-black mr-1">08:00</span>
+                            <p class="font-bold inline">🚀 START!</p>
+                        </div>
+                        <button onclick="goToGuide('guide-usj')" class="pixel-btn blue small">? 攻略</button>
+                    </div>
+                    <div class="pixel-box p-0 mb-3">
+                        <div class="bg-toad-blue text-white p-2 border-b-4 border-black flex items-center justify-between">
+                            <span class="font-pixel text-xs"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>哈利波特</span>
+                            <button onclick="goToGuide('guide-harry')" class="pixel-btn gold small">?</button>
+                        </div>
+                        <div class="p-3 bg-sky-100">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-pixel text-xs bg-black text-white px-1">10:20</span>
+                                <span class="font-bold text-sm">區域入場</span>
+                            </div>
+                            <div class="bg-white p-2 border-2 border-toad-blue shadow-pixel-sm">
+                                <p class="text-xs font-bold"><i class="fa-solid fa-clock"></i> 10:40-11:10</p>
+                                <p class="font-bold text-mario-red">🔥 禁忌之旅™</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pixel-box p-0 mb-3">
+                        <div class="bg-mario-red text-white p-2 border-b-4 border-black flex items-center justify-between">
+                            <span class="font-pixel text-xs"><i class="fa-solid fa-gamepad mr-2"></i>任天堂世界</span>
+                            <button onclick="goToGuide('guide-mario')" class="pixel-btn gold small">?</button>
+                        </div>
+                        <div class="p-3 bg-red-100">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-pixel text-xs bg-black text-white px-1">17:50</span>
+                                <span class="font-bold text-sm">區域入場</span>
+                            </div>
+                            <div class="bg-white p-2 border-2 border-mario-red shadow-pixel-sm">
+                                <p class="text-xs font-bold"><i class="fa-solid fa-clock"></i> 17:50-18:20</p>
+                                <p class="font-bold text-luigi-green">🏎️ 瑪利歐賽車</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D3 Kyoto -->
+                <div class="relative">
+                    <div class="absolute -left-[34px] top-0"><i class="fa-solid fa-star text-coin-gold text-2xl drop-shadow-md"></i></div>
+                    <div class="font-pixel text-xs mb-2 bg-toad-blue text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">STAGE 3: 京都散策</div>
+                    
+                    <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>御堂筋線+阪急/JR (約50分)</div>
+
+                    <div class="pixel-box p-3 mb-2">
+                        <p class="font-bold">🚅 09:00 移動至京都</p>
+                        <p class="text-xs font-bold text-gray-500">宿: Hotel Keihan Kyoto</p>
+                    </div>
+
+                    <div class="transit-info"><i class="fa-solid fa-bus transit-icon"></i>巴士206/100號 (約20分)</div>
+
+                    <div class="pixel-box p-3 mb-2 flex justify-between items-center">
+                        <p class="font-bold">👘 清水寺 & 和服</p>
+                        <button onclick="goToGuide('guide-kiyomizu')" class="pixel-btn gold small">? 介紹</button>
+                    </div>
+
+                    <div class="transit-info"><i class="fa-solid fa-taxi transit-icon"></i>巴士/計程車 (約15分)</div>
+
+                    <div class="pixel-box p-3 flex justify-between items-center">
+                        <p class="font-bold">🍢 16:00 錦市場</p>
+                        <button onclick="goToGuide('guide-nishiki')" class="pixel-btn gold small">? 戰國</button>
+                    </div>
+                </div>
+
+                 <!-- D4 Kyoto Deep -->
+                 <div class="relative">
+                    <div class="absolute -left-[34px] top-0"><i class="fa-solid fa-star text-coin-gold text-2xl drop-shadow-md"></i></div>
+                    <div class="font-pixel text-xs mb-2 bg-peach-pink text-black inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">STAGE 4: 京都深度</div>
+                    <div class="space-y-2">
+                        
+                        <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>JR奈良線 (約5分)</div>
+                        <div class="pixel-box p-3 flex justify-between items-center">
+                            <span class="font-bold">⛩️ 伏見稻荷大社</span>
+                            <button onclick="goToGuide('guide-inari')" class="pixel-btn gold small">? 秀吉</button>
+                        </div>
+
+                        <div class="transit-info"><i class="fa-solid fa-bus transit-icon"></i>巴士轉乘 (約50分)</div>
+                        <div class="pixel-box p-3 flex justify-between items-center">
+                            <span class="font-bold">🏯 金閣寺</span>
+                            <button onclick="goToGuide('guide-kinkaku')" class="pixel-btn gold small">? 介紹</button>
+                        </div>
+
+                        <div class="transit-info"><i class="fa-solid fa-bus transit-icon"></i>巴士205號 (約35分)</div>
+                        <div class="pixel-box p-3 bg-luigi-green text-white flex justify-between items-center">
+                            <span class="font-bold">🍵 茶寮寶泉</span>
+                            <button onclick="goToGuide('guide-hosen')" class="pixel-btn gold small">? 茶道</button>
+                        </div>
+
+                        <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>JR新快速 (約30分)</div>
+                        <div class="pixel-box p-3 mb-3 bg-white">
+                            <span class="font-pixel text-xs bg-toad-blue text-white px-1 border-2 border-black mr-1">18:30</span>
+                            <p class="font-bold inline">🚅 返回大阪</p>
+                            <p class="text-xs font-bold text-gray-500 mt-1">宿: 大阪-Mizuho</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D5 Osaka -->
+                 <div class="relative">
+                    <div class="absolute -left-[34px] top-0"><i class="fa-solid fa-star text-coin-gold text-2xl drop-shadow-md"></i></div>
+                    <div class="font-pixel text-xs mb-2 bg-mario-red text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">STAGE 5: 大阪市區</div>
+                    <div class="space-y-2">
+                        
+                        <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>地鐵谷町線 (約20分)</div>
+                        <div class="pixel-box p-3 flex justify-between items-center">
+                            <span class="font-bold">🏯 大阪城天守閣</span>
+                            <button onclick="goToGuide('guide-osaka')" class="pixel-btn gold small">? 秀吉</button>
+                        </div>
+
+                        <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>地鐵堺筋線 (約20分)</div>
+                        <div class="pixel-box p-3 flex justify-between items-center">
+                            <span class="font-bold">🐟 黑門市場午餐</span>
+                            <button onclick="goToGuide('guide-kuromon')" class="pixel-btn gold small">? 介紹</button>
+                        </div>
+
+                        <div class="transit-info"><i class="fa-solid fa-person-walking transit-icon"></i>步行 (約15分)</div>
+                        <div class="pixel-box p-3 flex justify-between items-center">
+                            <span class="font-bold">🛍️ 美國村、御津八幡</span>
+                            <button onclick="goToGuide('guide-ameri')" class="pixel-btn gold small">? 介紹</button>
+                        </div>
+
+                        <div class="transit-info"><i class="fa-solid fa-train transit-icon"></i>地鐵中央線 (約20分)</div>
+                        <div class="pixel-box p-3 flex justify-between items-center">
+                            <span class="font-bold">♨️ 空庭溫泉</span>
+                            <button onclick="goToGuide('guide-onsen')" class="pixel-btn gold small">? 介紹</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D6 -->
+                 <div class="relative">
+                    <div class="absolute -left-[34px] top-0"><i class="fa-solid fa-star text-coin-gold text-2xl drop-shadow-md"></i></div>
+                    <div class="font-pixel text-xs mb-2 bg-black text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">FINAL STAGE</div>
+                    <div class="pixel-box p-3 mb-2 font-bold">🛍️ 09:00 梅田最後採購</div>
+                    
+                    <div class="transit-info"><i class="fa-solid fa-bus transit-icon"></i>機場巴士/JR (約60分)</div>
+                    <div class="pixel-box p-3 mb-2 font-bold">🚆 10:30 前往機場</div>
+                    <div class="pixel-box p-3 bg-coin-gold font-bold">✈️ 13:30 SL397 起飛</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= GUIDE (導覽) ================= -->
+        <div id="tab-guide" class="tab-content">
+            
+            <!-- USJ Section -->
+            <div class="mb-8" id="guide-usj">
+                <div class="pipe-header text-white font-pixel text-xs bg-mario-red" style="width: 100%;">
+                    <i class="fa-solid fa-star mr-2"></i>USJ 環球影城
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        這裡不僅是遊樂園，更是實現夢想的舞台。USJ 自2001年開幕以來，從最初的好萊塢電影主題，成功轉型為涵蓋日本動漫（如鬼滅之刃、名偵探柯南）與遊戲（任天堂）的綜合娛樂帝國。園區分為多個主題區域，每一個轉角都是精心設計的場景。
+                    </p>
+                    <div class="p-3 bg-yellow-100 border-2 border-black mb-2 text-sm leading-relaxed">
+                        <i class="fa-solid fa-lightbulb text-coin-gold mr-1"></i><b>終極攻略 TIPS:</b><br>
+                        1. <b>官方 App 必載：</b> 這是您的生存工具，用於查看排隊時間、地圖以及最重要的「抽取整理券」。<br>
+                        2. <b>No Limit 遊行：</b> 下午的遊行氣氛極佳，若想近距離互動，建議提早 20 分鐘卡位。<br>
+                        3. <b>單人通道 (Single Rider)：</b> 如果不介意與旅伴分開坐，善用此通道可以大幅縮短熱門設施（如飛天翼龍）的排隊時間。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mario -->
+            <div class="mb-8" id="guide-mario">
+                <div class="bg-mario-red text-white p-2 border-4 border-black border-b-0 font-pixel text-xs">
+                    超級任天堂世界
+                </div>
+                <div class="border-4 border-black bg-white p-4 shadow-pixel">
+                    <p class="text-sm font-bold leading-relaxed mb-4">
+                        <b>「Here We Go!」</b> 穿過綠色水管，瞬間進入瑪利歐的 360 度遊戲世界。這裡的設計理念是「Asobi (遊玩)」，整個園區就是一個巨大的互動遊樂場。
+                    </p>
+                    <h4 class="font-pixel text-luigi-green border-b-2 border-black mb-2">必玩設施詳解</h4>
+                    <ul class="list-none space-y-3 text-sm font-bold text-gray-700">
+                        <li>
+                            <span class="bg-mario-red text-white px-1 mr-1">賽車</span> <b>瑪利歐賽車～庫巴的挑戰書：</b>
+                            結合 AR 擴增實境與實體佈景。您將戴上瑪利歐帽子形狀的護目鏡，實際投擲龜殼擊退敵人。每一個轉彎、每一次加速都與遊戲如出一徹。
+                        </li>
+                        <li>
+                            <span class="bg-luigi-green text-white px-1 mr-1">冒險</span> <b>耀西冒險：</b>
+                            這是一個溫和的尋寶之旅。騎在耀西背上，依照地圖指示找出隱藏的彩蛋。這個設施位於高處，是拍攝整個任天堂園區全景的最佳視角（特別是想拍會動的食人花與磨菇）。
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-2 border-2 border-black bg-gray-100 text-xs font-bold">
+                        💡 <b>能量手環：</b> 強烈建議購買。它能讓您敲擊園區內的問號方塊收集金幣，並開啟隱藏的「關鍵挑戰」小遊戲（如擊退庫巴二世）。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Harry Potter -->
+            <div class="mb-8" id="guide-harry">
+                <div class="bg-toad-blue text-white p-2 border-4 border-black border-b-0 font-pixel text-xs">
+                    哈利波特魔法世界
+                </div>
+                <div class="border-4 border-black bg-white p-4 shadow-pixel">
+                    <p class="text-sm font-bold leading-relaxed mb-4">
+                        走進被白雪覆蓋的活米村，歪斜的煙囪與櫥窗裡的魔法道具讓人目不轉睛。遠處矗立的霍格華茲城堡倒映在黑湖中，壯麗非凡。
+                    </p>
+                    <h4 class="font-pixel text-toad-blue border-b-2 border-black mb-2">魔法體驗</h4>
+                    <ul class="list-none space-y-3 text-sm font-bold text-gray-700">
+                        <li>
+                            <span class="bg-black text-white px-1 mr-1">必玩</span> <b>禁忌之旅：</b>
+                            這不是一般的雲霄飛車，而是懸吊式的體感飛車。您將跟隨哈利騎上掃帚，飛越魁地奇球場，躲避催狂魔的追擊。連續 5 年獲得世界第一的遊樂設施殊榮。
+                        </li>
+                        <li>
+                            <span class="bg-coin-gold text-black px-1 mr-1">必喝</span> <b>奶油啤酒 (Butterbeer)：</b>
+                            這其實是無酒精的甜味飲料，口感像焦糖餅乾口味的蘇打水，上面覆蓋著濃厚的奶油泡沫。一定要留著「白鬍子」拍照！冬天還有熱飲版本。
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kiyomizu-dera -->
+            <div class="mb-8" id="guide-kiyomizu">
+                <div class="pipe-header text-white font-pixel text-xs bg-brick-brown">
+                    <i class="fa-solid fa-torii-gate mr-2"></i>清水寺 & 二三年坂
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        建於西元 778 年，是京都最古老的寺院之一，名列世界文化遺產。最著名的本堂「清水舞台」懸空於斷崖之上，由 139 根高達 12 公尺的巨大櫸木並列支撐，結構巧妙，<b>完全沒有使用一根釘子</b>。這裡不僅是春天賞櫻、秋天賞楓的絕景聖地，更能從高處眺望京都市區的迷人景致。
+                    </p>
+                    <div class="bg-peach-pink/30 p-3 border-2 border-black text-xs font-bold leading-relaxed">
+                        💧 <b>音羽瀑布的傳說：</b><br>
+                        位於本堂下方的音羽瀑布，三道泉水分別代表「學業成就」、「戀愛結緣」、「長壽健康」。傳說您只能選擇其中一道來喝，而且只能喝一口。如果你貪心地喝了兩道甚至三道，或者喝了好幾口，願望實現的效力就會減半喔！
+                    </div>
+                    <p class="text-sm font-bold mt-3">
+                        <b>二三年坂：</b> 參拜完後，沿著保留了古老石板路與町家建築的二年坂、三年坂散步，這裡有許多販售京扇子、清水燒與日式雜貨的小店，是體驗京都風情的最佳路徑。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Nishiki Market -->
+            <div class="mb-8" id="guide-nishiki">
+                <div class="pipe-header text-white font-pixel text-xs bg-brick-brown">
+                    <i class="fa-solid fa-utensils mr-2"></i>錦市場
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        這條狹長的商店街擁有 400 年歷史，被譽為「京都的廚房」。雖然長度只有 390 公尺，卻擠滿了 126 家店鋪。頭頂上色彩鮮豔的紅綠黃頂棚是其標誌。這裡販售各式各樣的京漬物（醬菜）、鮮魚、乾貨、豆腐與日式小菜。
+                    </p>
+                    <h4 class="font-pixel border-b-2 border-black mb-2 text-xs">必吃推薦</h4>
+                    <ul class="text-sm font-bold list-disc pl-5 mb-3">
+                        <li><b>三木雞卵：</b> 使用秘製高湯製作的玉子燒，口感綿密濕潤，充滿蛋香。</li>
+                        <li><b>豆乳甜甜圈：</b> 小巧可愛，現炸出爐外酥內軟，帶有淡淡豆香，健康不膩口。</li>
+                        <li><b>鮮魚木村：</b> 雖然是魚舖，但提供現吃的生魚片串與烤魚，非常新鮮方便。</li>
+                    </ul>
+                    <!-- Sengoku Note -->
+                    <div class="sengoku-box">
+                        <div class="sengoku-title">
+                            <i class="fa-solid fa-circle-user mr-2 text-lg"></i> 戰國武將 NOTE
+                        </div>
+                        <p class="text-xs leading-relaxed font-bold">
+                            <span class="text-white">織田信長殞命之地：</span>
+                            錦市場東側盡頭的寺町通附近，就是歷史上著名的「本能寺」。<br><br>
+                            1582年，即將統一天下的織田信長在此遭到部下明智光秀的背叛（本能寺之變），最終在烈火中自盡，改變了日本歷史的走向。雖然現在的本能寺是秀吉後來遷移重建的（原址在附近不遠處），但這裡確實是憑弔信長公最近的鬧區據點。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fushimi Inari -->
+            <div class="mb-8" id="guide-inari">
+                <div class="pipe-header text-white font-pixel text-xs bg-mario-red">
+                    <i class="fa-solid fa-archway mr-2"></i>伏見稻荷大社
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        這裡是全日本三萬座稻荷神社的總本宮，也是外國遊客心中排名第一的日本景點。最著名的莫過於「千本鳥居」，成千上萬座朱紅色的鳥居構成了一條通往山頂的神秘隧道。稻荷大神是掌管五穀豐收與生意興隆的神明，而狐狸則是神的使者，因此隨處可見叼著鑰匙或寶珠的狐狸石像。
+                    </p>
+                    <p class="text-xs font-bold bg-gray-100 p-2 border-2 border-black mb-3">
+                        💡 <b>鳥居的秘密：</b> 這些鳥居都是由個人或公司行號捐贈的，正面看很整齊，背面則寫有捐贈者的名字與日期。這代表了人們對神明的感謝與祈願。
+                    </p>
+                    <!-- Sengoku Note -->
+                    <div class="sengoku-box">
+                        <div class="sengoku-title">
+                            <i class="fa-solid fa-circle-user mr-2 text-lg"></i> 戰國武將 NOTE
+                        </div>
+                        <p class="text-xs leading-relaxed font-bold">
+                            <span class="text-white">豐臣秀吉的祈願：</span>
+                            在入口處最巨大的紅色「樓門」，正是豐臣秀吉於 1589 年捐贈建造的。當時秀吉為了祈求生病的母親大政所能夠早日康復，特地向稻荷大神許願，並承諾捐贈一萬石（雖然最後實際紀錄是更少的金額，但這座樓門依然壯觀地保留至今），是神社內最古老的建築之一。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinkaku-ji -->
+            <div class="mb-8" id="guide-kinkaku">
+                <div class="pipe-header text-white font-pixel text-xs bg-coin-gold text-black">
+                    <i class="fa-solid fa-place-of-worship mr-2"></i>金閣寺 (鹿苑寺)
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        正式名稱為鹿苑寺。最吸睛的莫過於矗立在鏡湖池畔、外牆貼滿金箔的舍利殿（金閣）。這座建築原本是室町幕府第三代將軍足利義滿的別墅，代表了當時極致華麗的「北山文化」。金閣寺曾在 1950 年遭人縱火燒毀（三島由紀夫的名作《金閣寺》即以此為題材），現在看到的是 1955 年依照原貌重建的。
+                    </p>
+                    <div class="bg-gray-100 p-2 border-2 border-black text-xs font-bold mt-2">
+                        🎫 <b>最特別的門票：</b> 
+                        來到金閣寺，您拿到的門票不是普通的紙券，而是一張寫著「家內安全、開運招福」的守護符咒。這張符咒非常有收藏價值，帶回家貼在牆上還能保平安喔！
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saryo Hosen -->
+            <div class="mb-8" id="guide-hosen">
+                <div class="pipe-header text-white font-pixel text-xs bg-luigi-green">
+                    <i class="fa-solid fa-leaf mr-2"></i>茶寮寶泉
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        位於京都下鴨神社附近的高級和菓子店，建築本身是由古民家改建，擁有一個非常美麗的日式枯山水庭園。店內氣氛極度寧靜優雅，所有客人都需脫鞋入座，在榻榻米上邊欣賞庭園邊享用甜點。
+                    </p>
+                    <p class="text-sm font-bold mt-2 text-mario-red border-b-2 border-black w-fit">
+                        ⭐ 絕對必點：蕨餅 (Warabi Mochi)
+                    </p>
+                    <p class="text-xs font-bold mt-1 mb-3 leading-relaxed">
+                        這裡的蕨餅被譽為日本第一。一般市售蕨餅多混入番薯粉，但寶泉堅持使用 <b>100% 珍貴的本蕨粉</b> 製作，因此呈現深邃的黑色。口感神奇，入口時富有彈性，卻會在舌尖瞬間化開如水，是令人難忘的味覺體驗。
+                    </p>
+                    <!-- Sengoku Note -->
+                    <div class="sengoku-box">
+                        <div class="sengoku-title">
+                            <i class="fa-solid fa-mug-hot mr-2 text-lg"></i> 茶道與戰國
+                        </div>
+                        <p class="text-xs leading-relaxed font-bold">
+                            在戰國時代，茶道不僅是休閒，更與政治密不可分。織田信長與豐臣秀吉都極度推崇茶道，並以此作為攏絡武將的手段（御茶湯御政道）。<br><br>
+                            著名的「茶聖」千利休，先後擔任信長與秀吉的茶頭。當時一個名貴茶碗（如「九十九髮茄子」）的價值甚至可抵一座城池！武將們在出征前喝一杯茶，不僅是平靜心靈，更是生與死的儀式。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Osaka Castle -->
+            <div class="mb-8" id="guide-osaka">
+                <div class="pipe-header text-white font-pixel text-xs bg-toad-blue">
+                    <i class="fa-brands fa-fort-awesome mr-2"></i>大阪城
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        大阪的地標，擁有雄偉的護城河與巨大的石牆。中央的天守閣外觀是五層，內部其實有八層。現在內部已改建為現代化的歷史博物館，您可以搭乘電梯直達頂樓，俯瞰整個大阪市的景色，並欣賞黃金打造的茶室與秀吉的相關文物。
+                    </p>
+                    <!-- Sengoku Note -->
+                    <div class="sengoku-box">
+                        <div class="sengoku-title">
+                            <i class="fa-solid fa-circle-user mr-2 text-lg"></i> 豐臣秀吉的夢之跡
+                        </div>
+                        <p class="text-xs leading-relaxed font-bold mb-3">
+                            <span class="text-white">天下人的居城：</span>
+                            1583年，豐臣秀吉為了展現統一天下的權力，選在石山本願寺的舊址上建造了這座金碧輝煌的巨城。當時的大阪城規模比現在還要大上數倍，屋瓦都貼滿了金箔，象徵著豐臣政權的鼎盛。
+                        </p>
+                        <p class="text-xs leading-relaxed font-bold">
+                            <span class="text-white">大阪夏之陣與滅亡：</span>
+                            1615年，德川家康發動大阪夏之陣，攻陷大阪城。秀吉之子豐臣秀賴與母親淀殿在城內自盡，豐臣家從此滅亡，大阪城也化為灰燼。<br><br>
+                            ⚠️ <b>冷知識：</b> 我們現在看到的高大石牆與護城河，其實大部分是後來德川幕府重建時，為了「鎮壓」豐臣家的怨氣而重新覆蓋建造的。真正的豐臣大阪城遺跡，至今仍深埋在地底之下。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kuromon Market -->
+            <div class="mb-8" id="guide-kuromon">
+                <div class="pipe-header text-white font-pixel text-xs bg-mario-red">
+                    <i class="fa-solid fa-fish mr-2"></i>黑門市場
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        這裡被稱為「大阪人的廚房」，原本是專業廚師採購的地方，現在已成為遊客大快朵頤的海鮮天堂。這裡最棒的體驗就是「邊走邊吃」（注意：現在許多店家建議在店前定點食用），或是挑選喜歡的海鮮請店家現場料理。
+                    </p>
+                    <h4 class="font-pixel border-b-2 border-black mb-2 text-xs">三大必吃美食</h4>
+                    <div class="flex gap-2 mt-2 overflow-x-auto pb-2 text-sm font-bold">
+                        <div class="bg-gray-100 border-2 border-black p-2 min-w-[80px] text-center">
+                            <div class="text-xl">🐡</div>河豚生魚片
+                        </div>
+                        <div class="bg-gray-100 border-2 border-black p-2 min-w-[80px] text-center">
+                            <div class="text-xl">🐚</div>奶油烤扇貝
+                        </div>
+                        <div class="bg-gray-100 border-2 border-black p-2 min-w-[80px] text-center">
+                            <div class="text-xl">🥩</div>黑毛和牛串
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Americamura -->
+            <div class="mb-8" id="guide-ameri">
+                <div class="pipe-header text-white font-pixel text-xs bg-black">
+                    <i class="fa-solid fa-shirt mr-2"></i>美國村 & 御津八幡
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        <b>美國村 (Americamura)：</b> 這裡是大阪年輕人的潮流中心，氛圍類似東京的原宿。地標是小公園裡的「自由女神像」。這裡聚集了大量的古著店、唱片行和潮牌店，是挖寶的好地方，街頭塗鴉也充滿了藝術氣息。
+                    </p>
+                    <p class="text-sm font-bold leading-relaxed">
+                        <b>御津八幡宮：</b> 令人驚訝的是，在這個充滿美式嘻哈氛圍的鬧區中心，隱藏著一座寧靜的古老神社。這裡供奉應神天皇，以祈求「安產」和「守護寵物」聞名，也是許多當地藝術家祈求創作靈感的地方。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dotonbori -->
+            <div class="mb-8" id="guide-dotonbori">
+                <div class="pipe-header text-white font-pixel text-xs bg-mario-red">
+                    <i class="fa-solid fa-bowl-food mr-2"></i>道頓堀
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        大阪最熱鬧、最浮誇的美食一級戰區！這裡的特色就是「巨大的立體招牌」——你會看到巨大的螃蟹在動、巨大的餃子、巨大的章魚甚至是握壽司懸掛在空中。這條運河見證了大阪「吃到倒 (Kuidaore)」的飲食文化。
+                    </p>
+                    <div class="bg-yellow-100 p-2 border-2 border-black text-xs font-bold mt-2">
+                        🏃 <b>經典必拍：</b> 戎橋上的「固力果跑跑人 (Glico Man)」看板。建議晚上前往，霓虹燈倒映在道頓堀川上非常迷幻。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solaniwa Onsen -->
+            <div class="mb-8" id="guide-onsen">
+                <div class="pipe-header text-white font-pixel text-xs bg-peach-pink text-black">
+                    <i class="fa-solid fa-hot-tub-person mr-2"></i>空庭溫泉
+                </div>
+                <div class="pipe-body bg-white">
+                    <p class="text-sm font-bold leading-relaxed mb-3">
+                        位於大阪灣塔內，是關西最大型的溫泉主題樂園。這裡不只是泡湯，更像是一座室內的主題公園。館內提供多種花色的漂亮浴衣免費租借，讓您換裝後在這個充滿日式風情的空間內拍照、用餐、玩小遊戲。頂樓還有佔地廣大的日式庭園足湯，可以一邊泡腳一邊欣賞庭園美景。
+                    </p>
+                    <!-- Sengoku Note -->
+                    <div class="sengoku-box">
+                        <div class="sengoku-title">
+                            <i class="fa-solid fa-monument mr-2 text-lg"></i> 安土桃山時代
+                        </div>
+                        <p class="text-xs leading-relaxed font-bold">
+                            空庭溫泉的設計主題正是織田信長與豐臣秀吉活躍的「安土桃山時代」。那個時代的特色是華麗、豪壯且充滿活力，您可以在館內的裝潢細節中感受到那個黃金時代的氛圍。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= FOOD (美食) ================= -->
+        <div id="tab-food" class="tab-content">
+            
+            <div class="mb-8 text-center">
+                <a href="https://maps.app.goo.gl/gZ1RuWt9sPYV69A56" target="_blank" class="pixel-btn orange w-full text-lg shadow-pixel animate-pulse">
+                    <i class="fa-solid fa-map-location-dot mr-2"></i>開啟您的 Google Maps 美食清單
+                </a>
+                <p class="text-xs mt-2 font-bold text-gray-600">※ 點擊按鈕直接查看您儲存的特定餐廳</p>
+            </div>
+
+            <div class="mb-6">
+                <div class="font-pixel text-sm mb-2 bg-mario-red text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">道頓堀 / 心齋橋 (大阪)</div>
+                <div class="bg-white border-4 border-black p-4 shadow-pixel space-y-3">
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">🦀 蟹道樂 (Kani Doraku)</span>
+                        <span class="text-xs bg-black text-white px-1">大螃蟹</span>
+                    </div>
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">🍢 串炸達摩 (Kushikatsu)</span>
+                        <span class="text-xs bg-black text-white px-1">禁止沾二</span>
+                    </div>
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">🐙 章魚燒 (Konamon)</span>
+                        <span class="text-xs bg-black text-white px-1">道地</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-bold">🍰 Rikuro 老爺爺起司蛋糕</span>
+                        <span class="text-xs bg-black text-white px-1">伴手禮</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <div class="font-pixel text-sm mb-2 bg-toad-blue text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">清水寺 / 祇園 (京都)</div>
+                <div class="bg-white border-4 border-black p-4 shadow-pixel space-y-3">
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">☕ % Arabica Coffee</span>
+                        <span class="text-xs bg-black text-white px-1">打卡名店</span>
+                    </div>
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">🍲 奧丹 / 順正 (湯豆腐)</span>
+                        <span class="text-xs bg-black text-white px-1">精緻</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-bold">🍵 抹茶甜點 (各式)</span>
+                        <span class="text-xs bg-black text-white px-1">必吃</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <div class="font-pixel text-sm mb-2 bg-luigi-green text-white inline-block px-2 py-1 border-2 border-black shadow-pixel-sm">USJ 環球影城</div>
+                <div class="bg-white border-4 border-black p-4 shadow-pixel space-y-3">
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">🍄 奇諾比奧咖啡廳</span>
+                        <span class="text-xs bg-black text-white px-1">任天堂</span>
+                    </div>
+                    <div class="flex justify-between border-b-2 border-gray-200 pb-2">
+                        <span class="font-bold">🍺 奶油啤酒</span>
+                        <span class="text-xs bg-black text-white px-1">哈利波特</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-bold">🍗 火雞腿</span>
+                        <span class="text-xs bg-black text-white px-1">侏羅紀</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= WALLET (記帳) ================= -->
+        <div id="tab-wallet" class="tab-content">
+            <div class="bg-coin-gold p-4 mb-6 border-4 border-black shadow-pixel relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#FFF 20%, transparent 20%); background-size: 10px 10px;"></div>
+                <div class="relative z-10">
+                    <h3 class="font-pixel text-black mb-3 border-b-4 border-black pb-1"><i class="coin-icon fa-solid fa-coins mr-2"></i>CALCULATOR</h3>
+                    <div class="flex items-center gap-2 mb-2 bg-white p-2 border-2 border-black">
+                        <span class="font-pixel text-xs">RATE:</span>
+                        <input type="number" id="rate-input" value="0.22" step="0.001" class="w-20 bg-transparent font-pixel text-sm focus:outline-none">
+                    </div>
+                    <input type="text" id="calc-input" placeholder="¥ 500+200..." class="w-full bg-white border-4 border-black p-2 font-pixel text-lg mb-2 shadow-pixel-sm focus:outline-none">
+                    <div class="text-right bg-black text-coin-gold p-2 border-2 border-coin-gold">
+                        <div class="font-pixel text-xs">TWD</div>
+                        <div id="calc-res-twd" class="font-pixel text-2xl">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-6 bg-ground-brown p-4 border-4 border-black shadow-pixel relative">
+                 <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(30deg, #542800 12%, transparent 12.5%, transparent 87%, #542800 87.5%, #542800), linear-gradient(150deg, #542800 12%, transparent 12.5%, transparent 87%, #542800 87.5%, #542800); background-size: 20px 35px;"></div>
+                <div class="relative z-10">
+                    <div class="flex gap-2 mb-3">
+                        <input type="text" id="expense-name" placeholder="品項" class="flex-1 border-4 border-black p-2 font-bold shadow-pixel-sm focus:outline-none rounded-none">
+                        <input type="number" id="expense-amt" placeholder="¥" class="w-24 border-4 border-black p-2 font-bold shadow-pixel-sm focus:outline-none rounded-none">
+                    </div>
+                    <div class="flex gap-2">
+                        <label class="pixel-btn blue flex-1 cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-camera"></i> <span id="photo-label">照片</span>
+                            <input type="file" id="expense-photo" accept="image/*" class="hidden">
+                        </label>
+                        <button onclick="addExpense()" class="pixel-btn green flex-1">
+                            <i class="fa-solid fa-plus mr-1"></i>記帳
+                        </button>
+                    </div>
+                    <canvas id="compress-canvas" class="hidden"></canvas>
+                </div>
+            </div>
+            <div class="space-y-4 bg-white p-4 border-4 border-black shadow-pixel" id="expense-list" style="min-height: 200px;">
+                <div class="text-center font-pixel text-gray-400 text-sm py-10">NO DATA...</div>
+            </div>
+            <div class="mt-8 bg-black text-white p-4 border-4 border-white shadow-pixel flex justify-between items-center">
+                <span class="font-pixel text-sm">TOTAL</span>
+                <div class="text-right">
+                    <div class="font-bold">¥ <span id="total-jpy">0</span></div>
+                    <div class="font-pixel text-coin-gold text-sm">NT$ <span id="total-twd">0</span></div>
+                </div>
+            </div>
+            <button onclick="clearExpenses()" class="pixel-btn gold w-full mt-6"><i class="fa-solid fa-bomb mr-2"></i>CLEAR ALL DATA</button>
+        </div>
+
+        <!-- ================= LISTS (清單) ================= -->
+        <div id="tab-lists" class="tab-content">
+            <div class="mb-8">
+                <div class="pipe-header text-white font-pixel text-xs bg-toad-blue"><i class="fa-solid fa-list-check mr-2"></i>CHECKLIST</div>
+                <div class="pipe-body bg-white">
+                    <div id="checklist-container" class="space-y-2"></div>
+                    <div class="flex mt-4 border-t-4 border-black pt-2 gap-2">
+                        <input type="text" id="new-check-item" placeholder="Add item..." class="flex-1 border-2 border-black p-1 font-bold text-sm focus:outline-none shadow-pixel-sm">
+                        <button onclick="addCheckItem()" class="pixel-btn green px-3 py-1">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-8">
+                <div class="pipe-header text-white font-pixel text-xs bg-peach-pink" style="color: black;"><i class="fa-solid fa-note-sticky mr-2"></i>MEMO</div>
+                <div class="pipe-body bg-white">
+                    <textarea id="memo-input" class="w-full h-32 p-2 border-4 border-peach-pink resize-none outline-none font-bold bg-pink-50 mb-2" placeholder="寫點什麼..."></textarea>
+                    <button onclick="saveMemo()" class="pixel-btn blue w-full">SAVE</button>
+                    <div id="memo-list" class="mt-4 space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= INFO (資訊) ================= -->
+        <div id="tab-info" class="tab-content">
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" class="pixel-btn blue flex flex-col items-center py-4 no-underline"><i class="fa-solid fa-cloud-sun text-3xl mb-2"></i><span class="font-bold">天氣預報</span></a>
+                <a href="https://www.roc-taiwan.org/jposa/index.html" target="_blank" class="pixel-btn green flex flex-col items-center py-4 no-underline"><i class="fa-solid fa-passport text-3xl mb-2"></i><span class="font-bold">辦事處</span></a>
+            </div>
+            <div class="bg-mario-red p-4 border-4 border-black shadow-pixel text-white mb-6">
+                <h3 class="font-pixel text-sm mb-3 border-b-4 border-black pb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>緊急聯絡</h3>
+                <div class="flex justify-between mb-2 font-bold"><span>警察局 (Police)</span><a href="tel:110" class="font-pixel text-xl text-coin-gold no-underline">110</a></div>
+                <div class="flex justify-between font-bold"><span>救護車 (Ambulance)</span><a href="tel:119" class="font-pixel text-xl text-coin-gold no-underline">119</a></div>
+            </div>
+            <div class="pixel-box p-4">
+                <h3 class="font-pixel text-sm mb-3"><i class="fa-solid fa-hotel mr-2"></i>住宿資訊</h3>
+                <div class="mb-4 p-2 bg-gray-100 border-2 border-black">
+                    <div class="font-pixel text-xs bg-toad-blue text-white inline-block px-1 mb-1">大阪</div>
+                    <div class="font-bold">Shinsaibashi Arty Inn</div>
+                    <div class="text-sm mt-1">大阪市中央区西心斎橋2-17-3</div>
+                </div>
+                <div class="p-2 bg-gray-100 border-2 border-black mb-4">
+                    <div class="font-pixel text-xs bg-peach-pink text-black inline-block px-1 mb-1">京都</div>
+                    <div class="font-bold">Hotel Keihan Kyoto</div>
+                    <div class="text-sm mt-1">京都市南区東九条室町55番地</div>
+                </div>
+                <div class="p-2 bg-gray-100 border-2 border-black">
+                    <div class="font-pixel text-xs bg-luigi-green text-white inline-block px-1 mb-1">大阪</div>
+                    <div class="font-bold">大阪-Mizuho</div>
+                    <div class="text-sm mt-1">12/19 - 12/21</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full h-16 bg-ground-brown border-t-4 border-black z-50 flex justify-around items-end pb-safe px-2" style="background-image: linear-gradient(to bottom, #8B4513 0%, #642F00 100%);">
+        <button onclick="switchTab('plan')" class="nav-btn group relative w-1/6 h-14 bg-luigi-green border-4 border-black border-b-0 rounded-t-lg flex flex-col items-center justify-center -mb-1 active:translate-y-2 transition-transform" data-target="plan">
+            <i class="fa-solid fa-map text-white text-xl group-[.active]:text-coin-gold drop-shadow-[2px_2px_0_#000]"></i>
+        </button>
+        <button onclick="switchTab('guide')" class="nav-btn group relative w-1/6 h-14 bg-luigi-green border-4 border-black border-b-0 rounded-t-lg flex flex-col items-center justify-center -mb-1 active:translate-y-2 transition-transform" data-target="guide">
+            <i class="fa-solid fa-book text-white text-xl group-[.active]:text-coin-gold drop-shadow-[2px_2px_0_#000]"></i>
+        </button>
+        <!-- Food Button -->
+        <button onclick="switchTab('food')" class="nav-btn group relative w-1/6 h-14 bg-mario-red border-4 border-black border-b-0 rounded-t-lg flex flex-col items-center justify-center -mb-1 active:translate-y-2 transition-transform" data-target="food">
+            <i class="fa-solid fa-utensils text-white text-xl group-[.active]:text-coin-gold drop-shadow-[2px_2px_0_#000]"></i>
+        </button>
+        <!-- Wallet Button -->
+        <button onclick="switchTab('wallet')" class="nav-btn group relative w-1/6 h-14 bg-luigi-green border-4 border-black border-b-0 rounded-t-lg flex flex-col items-center justify-center -mb-1 active:translate-y-2 transition-transform" data-target="wallet">
+            <i class="fa-solid fa-coins text-white text-xl group-[.active]:text-coin-gold drop-shadow-[2px_2px_0_#000]"></i>
+        </button>
+        <button onclick="switchTab('lists')" class="nav-btn group relative w-1/6 h-14 bg-luigi-green border-4 border-black border-b-0 rounded-t-lg flex flex-col items-center justify-center -mb-1 active:translate-y-2 transition-transform" data-target="lists">
+            <i class="fa-solid fa-list text-white text-xl group-[.active]:text-coin-gold drop-shadow-[2px_2px_0_#000]"></i>
+        </button>
+        <button onclick="switchTab('info')" class="nav-btn group relative w-1/6 h-14 bg-luigi-green border-4 border-black border-b-0 rounded-t-lg flex flex-col items-center justify-center -mb-1 active:translate-y-2 transition-transform" data-target="info">
+            <i class="fa-solid fa-info text-white text-xl group-[.active]:text-coin-gold drop-shadow-[2px_2px_0_#000]"></i>
+        </button>
+    </nav>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            const titles = { 'plan': 'WORLD 1-1', 'guide': 'WORLD 1-2', 'food': 'ITEM SHOP', 'wallet': 'BONUS STAGE', 'lists': 'WORLD 1-3', 'info': 'WORLD 1-4' };
+            document.getElementById('header-title').innerText = titles[tabId];
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.target === tabId) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            document.getElementById('app').scrollTop = 0;
+        }
+
+        // New function to jump to specific guide
+        function goToGuide(id) {
+            switchTab('guide');
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Optional: Highlight effect
+                    el.style.transform = "scale(1.02)";
+                    setTimeout(() => el.style.transform = "scale(1)", 300);
+                }
+            }, 100);
+        }
+
+        let expenses = JSON.parse(localStorage.getItem('mario_expenses')) || [];
+        const calcInput = document.getElementById('calc-input');
+        const rateInput = document.getElementById('rate-input');
+        
+        function safeCalculate(str) { try { if (/[^0-9+\-*/.()\s]/.test(str)) return 0; return new Function('return ' + str)(); } catch (e) { return 0; } }
+        function updateCalc() {
+            const val = calcInput.value; const res = safeCalculate(val); const rate = parseFloat(rateInput.value) || 0.22;
+            document.getElementById('calc-res-twd').innerText = (res && !isNaN(res)) ? Math.round(res * rate).toLocaleString() : '0';
+        }
+        calcInput.addEventListener('input', updateCalc);
+        rateInput.addEventListener('change', updateCalc);
+
+        document.getElementById('expense-photo').addEventListener('change', (e) => {
+            if(e.target.files[0]) {
+                const label = document.getElementById('photo-label');
+                label.innerText = "OK!";
+                label.parentElement.classList.replace('blue', 'green');
+            }
+        });
+
+        async function compressImage(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader(); reader.readAsDataURL(file);
+                reader.onload = (e) => {
+                    const img = new Image(); img.src = e.target.result;
+                    img.onload = () => {
+                        const canvas = document.getElementById('compress-canvas'); const ctx = canvas.getContext('2d');
+                        const maxWidth = 400; const scale = maxWidth / img.width;
+                        canvas.width = maxWidth; canvas.height = img.height * scale;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.6));
+                    }
+                }
+            });
+        }
+
+        async function addExpense() {
+            const name = document.getElementById('expense-name').value;
+            const amt = parseFloat(document.getElementById('expense-amt').value);
+            const photoInput = document.getElementById('expense-photo');
+            let photoData = null;
+            if(!name || isNaN(amt)) { alert('It\'s a-me, Mario! 請輸入完整資訊!'); return; }
+            if(photoInput.files[0]) photoData = await compressImage(photoInput.files[0]);
+            expenses.unshift({ id: Date.now(), name, amt, photo: photoData, date: new Date().toLocaleDateString() });
+            localStorage.setItem('mario_expenses', JSON.stringify(expenses));
+            document.getElementById('expense-name').value = ''; document.getElementById('expense-amt').value = '';
+            photoInput.value = ''; 
+            const label = document.getElementById('photo-label'); label.innerText = '照片';
+            label.parentElement.classList.replace('green', 'blue');
+            renderExpenses();
+        }
+
+        function renderExpenses() {
+            const list = document.getElementById('expense-list');
+            const rate = parseFloat(document.getElementById('rate-input').value) || 0.22;
+            let totalYen = 0;
+            if(expenses.length === 0) { list.innerHTML = '<div class="text-center font-pixel text-gray-400 text-sm py-10">NO DATA...</div>'; } 
+            else {
+                list.innerHTML = expenses.map(ex => {
+                    totalYen += ex.amt;
+                    return `
+                        <div class="flex items-center gap-3 border-b-4 border-black pb-3 mb-3 last:border-b-0 last:mb-0 last:pb-0">
+                            ${ex.photo ? `<img src="${ex.photo}" class="w-14 h-14 object-cover border-4 border-black bg-white">` : `<div class="w-14 h-14 border-4 border-black bg-coin-gold flex items-center justify-center"><i class="fa-solid fa-receipt text-black text-xl"></i></div>`}
+                            <div class="flex-1"><div class="font-bold text-lg">${ex.name}</div><div class="text-xs font-bold text-gray-500">${ex.date}</div></div>
+                            <div class="text-right"><div class="font-pixel text-sm">¥${ex.amt.toLocaleString()}</div><div class="text-xs font-bold text-gray-500">~NT$ ${Math.round(ex.amt * rate).toLocaleString()}</div></div>
+                            <button onclick="delExpense(${ex.id})" class="pixel-btn bg-mario-red px-2 py-1"><i class="fa-solid fa-xmark"></i></button>
+                        </div>`;
+                }).join('');
+            }
+            document.getElementById('total-jpy').innerText = totalYen.toLocaleString();
+            document.getElementById('total-twd').innerText = Math.round(totalYen * rate).toLocaleString();
+        }
+
+        function delExpense(id) { if(confirm('Mamma Mia! 確定刪除?')) { expenses = expenses.filter(e => e.id !== id); localStorage.setItem('mario_expenses', JSON.stringify(expenses)); renderExpenses(); } }
+        function clearExpenses() { if(confirm('Game Over? 清空所有資料?')) { expenses = []; localStorage.removeItem('mario_expenses'); renderExpenses(); } }
+
+        const defaultChecklist = ["護照 🛂", "日幣 💴", "網卡 📶", "保險單 📄", "充電器 🔌", "牙刷毛巾 🪥"];
+        let userChecklist = JSON.parse(localStorage.getItem('mario_checklist')) || defaultChecklist.map(t => ({ text: t, done: false }));
+        let memos = JSON.parse(localStorage.getItem('mario_memos')) || [];
+
+        function renderChecklist() {
+            document.getElementById('checklist-container').innerHTML = userChecklist.map((item, index) => `
+                <div class="flex items-center gap-3 p-2 bg-white border-4 border-black shadow-pixel-sm cursor-pointer hover:bg-gray-50" onclick="toggleCheck(${index})">
+                    <div class="w-8 h-8 border-4 border-black flex items-center justify-center ${item.done ? 'bg-luigi-green' : 'bg-white'}">${item.done ? '<i class="fa-solid fa-check text-white"></i>' : ''}</div>
+                    <span class="font-bold text-lg ${item.done ? 'line-through text-gray-400 decoration-4' : ''}">${item.text}</span>
+                    <button onclick="event.stopPropagation(); deleteCheck(${index})" class="ml-auto text-mario-red hover:scale-110 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>`).join('');
+        }
+        function toggleCheck(i) { userChecklist[i].done = !userChecklist[i].done; saveChecklist(); }
+        function addCheckItem() { const val = document.getElementById('new-check-item').value; if(val) { userChecklist.push({ text: val, done: false }); document.getElementById('new-check-item').value = ''; saveChecklist(); } }
+        function deleteCheck(i) { userChecklist.splice(i, 1); saveChecklist(); }
+        function saveChecklist() { localStorage.setItem('mario_checklist', JSON.stringify(userChecklist)); renderChecklist(); }
+
+        function saveMemo() {
+            const txt = document.getElementById('memo-input').value; if(!txt) return;
+            memos.unshift({ id: Date.now(), content: txt, date: new Date().toLocaleDateString() });
+            document.getElementById('memo-input').value = '';
+            localStorage.setItem('mario_memos', JSON.stringify(memos));
+            renderMemos();
+        }
+        function renderMemos() {
+            const list = document.getElementById('memo-list');
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            list.innerHTML = memos.map(m => {
+                const htmlContent = m.content.replace(urlRegex, url => `<a href="${url}" target="_blank" class="text-toad-blue underline font-bold">LINK</a>`).replace(/\n/g, '<br>');
+                return `
+                    <div class="bg-white p-3 border-4 border-peach-pink shadow-pixel-sm relative font-bold">
+                        <div class="text-xs font-pixel text-peach-pink mb-1 bg-black inline-block px-1">${m.date}</div>
+                        <div class="leading-relaxed">${htmlContent}</div>
+                        <button onclick="delMemo(${m.id})" class="absolute top-1 right-1 text-mario-red hover:scale-110 transition"><i class="fa-solid fa-square-xmark text-xl"></i></button>
+                    </div>`;
+            }).join('');
+        }
+        function delMemo(id) { if(confirm('刪除此備忘?')) { memos = memos.filter(m => m.id !== id); localStorage.setItem('mario_memos', JSON.stringify(memos)); renderMemos(); } }
+
+        window.onload = function() { renderExpenses(); renderChecklist(); renderMemos(); switchTab('plan'); }
+    </script>
+</body>
+</html>
